@@ -538,7 +538,7 @@ async function fetchWishesFromAPI() {
   try {
     const apiUrl = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.wishesApiUrl)
       ? WEDDING_CONFIG.wishesApiUrl
-      : "https://script.google.com/macros/s/AKfycbw9_pZdRo5bWf8B7bmu1x4PdVdLEi6-UENmUapA-GQ_HwrB9KbYsj_RsvGX_tczMrGT/exec";
+      : "https://script.google.com/macros/s/AKfycbwZYjHgtCsc31e0ThU4o5_0ZLAE4ARlzNbDIZucx5h5y34Vo-fCD-31482Nb07u2aM/exec";
 
     const response = await fetch(apiUrl, {
       method: "GET",
@@ -709,8 +709,7 @@ function handleRSVPSubmit(event) {
   };
 
   const apiUrl = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.wishesApiUrl)
-    ? WEDDING_CONFIG.wishesApiUrl
-    : "https://script.google.com/macros/s/AKfycbwYMvV6RfM1_IGrqTtC6dNkYpoLehVZWdcmgu3YIqDlzgPYX9_lwV3AksxAZ6o7iC76/exec";
+    ? WEDDING_CONFIG.wishesApiUrl : "https://script.google.com/macros/s/AKfycbwZYjHgtCsc31e0ThU4o5_0ZLAE4ARlzNbDIZucx5h5y34Vo-fCD-31482Nb07u2aM/exec";
 
   fetch(apiUrl, {
     method: "POST",
