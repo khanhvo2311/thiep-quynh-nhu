@@ -1419,6 +1419,32 @@
   </div>
 
   <!-- =========================================================================
+       11.5. KHUNG LỜI CHÚC NỔI TỰ CHẠY & NÚT THẢ TIM (FLOATING WISHES WIDGET)
+       ========================================================================= -->
+  <div id="floating-wishes-widget" class="floating-wishes-widget" aria-live="polite">
+    <!-- Danh sách lời chúc nổi (tối đa 2 thẻ, mờ dần ở mép trên) -->
+    <div id="floating-wishes-list" class="floating-wishes-list"></div>
+
+    <!-- Hàng 2 nút viên thuốc phía dưới -->
+    <div class="floating-wishes-actions">
+      <button type="button" id="floating-wish-cta-btn" class="floating-pill-btn floating-pill-wish">
+        <i class="fa-regular fa-comment-dots"></i>
+        <span>Gửi lời chúc...</span>
+      </button>
+
+      <div class="floating-heart-wrap">
+        <div id="floating-hearts-layer" class="floating-hearts-layer" aria-hidden="true"></div>
+        <button type="button" id="floating-heart-btn" class="floating-pill-btn floating-pill-heart"
+          aria-label="Thả tim chúc phúc">
+          <i class="fa-solid fa-heart"></i>
+          <span>Thả tim</span>
+          <span id="floating-heart-count" class="floating-heart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
        12. THÔNG BÁO TOAST THÀNH CÔNG (TOAST NOTIFICATION)
        ========================================================================= -->
   <div id="toast"

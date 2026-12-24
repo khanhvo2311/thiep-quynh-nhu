@@ -85,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPetalsCanvas();
   initAudioPlayer();
   initRSVPFeed();
+  initFloatingWishesWidget();
   initMobileMenu();
 });
 
@@ -668,6 +669,11 @@ function renderWishes(list = currentWishesList) {
   });
 
   feed.appendChild(fragment);
+
+  // Đồng bộ danh sách lời chúc vừa tải cho widget lời chúc nổi
+  if (typeof syncFloatingWishes === "function") {
+    syncFloatingWishes(list);
+  }
 }
 
 function handleRSVPSubmit(event) {
@@ -934,4 +940,138 @@ function initWeddingCover() {
       openInvitation();
     }
   });
+}
+
+/* ==========================================================================
+   12. KHUNG LỜI CHÚC NỔI TỰ CHẠY & NÚT THẢ TIM (FLOATING WISHES WIDGET)
+   ========================================================================= */
+const HEART_STORAGE_KEY = "wedding_heart_count_quynhnhu";
+let floatingWishesPool = [];
+let floatingWishIndex = 0;
+let floatingWishTimer = null;
+
+function initFloatingWishesWidget() {
+  const wishCtaBtn = document.getElementById("floating-wish-cta-btn");
+  const heartBtn = document.getElementById("floating-heart-btn");
+  const heartCountEl = document.getElementById("floating-heart-count");
+  const heartsLayer = document.getElementById("floating-hearts-layer");
+
+  // 1. Nút "Gửi lời chúc..." cuộn mượt tới form RSVP
+  if (wishCtaBtn) {
+    wishCtaBtn.addEventListener("click", () => {
+      const rsvpSection = document.getElementById("rsvp-form") || document.getElementById("rsvp");
+      if (rsvpSection) {
+        rsvpSection.scrollIntoView({ behavior: "smooth", block: "center" });
+        const guestNameInput = document.getElementById("guest-name");
+        if (guestNameInput) {
+          setTimeout(() => guestNameInput.focus({ preventScroll: true }), 550);
+        }
+      }
+    });
+  }
+
+  // 2. Nút "Thả tim" & lưu số đếm vào localStorage
+  if (heartBtn && heartCountEl) {
+    let heartCount = parseInt(localStorage.getItem(HEART_STORAGE_KEY) || "0", 10);
+    if (isNaN(heartCount) || heartCount < 0) heartCount = 0;
+    heartCountEl.textContent = String(heartCount);
+
+    heartBtn.addEventListener("click", () => {
+      heartCount += 1;
+      heartCountEl.textContent = String(heartCount);
+      try {
+        localStorage.setItem(HEART_STORAGE_KEY, String(heartCount));
+      } catch (e) { }
+
+      if (heartsLayer) {
+        const heartIcons = ["❤️", "💗", "💕"];
+        for (let i = 0; i < 3; i++) {
+          const particle = document.createElement("span");
+          particle.className = "floating-heart-particle";
+          particle.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+          particle.style.left = `${20 + Math.random() * 55}%`;
+          particle.style.setProperty("--tx", `${Math.round((Math.random() - 0.5) * 44)}px`);
+          particle.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 36)}deg`);
+          particle.style.animationDelay = `${i * 80}ms`;
+          heartsLayer.appendChild(particle);
+
+          setTimeout(() => {
+            particle.remove();
+          }, 1400);
+        }
+      }
+    });
+  }
+
+  // Nếu danh sách lời chúc đã tải trước khi widget khởi tạo
+  if (Array.isArray(currentWishesList) && currentWishesList.length > 0) {
+    syncFloatingWishes(currentWishesList);
+  }
+}
+
+function syncFloatingWishes(list) {
+  if (!Array.isArray(list)) return;
+
+  const validWishes = list.filter(item => {
+    const msg = (item && (item.message || item.wishes)) ? String(item.message || item.wishes).trim() : "";
+    return msg.length > 0;
+  });
+
+  floatingWishesPool = validWishes;
+  const container = document.getElementById("floating-wishes-list");
+  if (!container) return;
+
+  if (floatingWishTimer) {
+    clearInterval(floatingWishTimer);
+    floatingWishTimer = null;
+  }
+
+  if (floatingWishesPool.length === 0) {
+    container.innerHTML = "";
+    return;
+  }
+
+  // Hiển thị ngay lời chúc đầu tiên nếu danh sách nổi đang trống
+  if (container.children.length === 0) {
+    floatingWishIndex = 0;
+    pushNextFloatingWish();
+  }
+
+  // Cứ mỗi 3.5 giây tự động đẩy 1 lời chúc mới
+  floatingWishTimer = setInterval(pushNextFloatingWish, 3500);
+}
+
+function pushNextFloatingWish() {
+  const container = document.getElementById("floating-wishes-list");
+  if (!container || floatingWishesPool.length === 0) return;
+
+  const item = floatingWishesPool[floatingWishIndex % floatingWishesPool.length];
+  floatingWishIndex = (floatingWishIndex + 1) % floatingWishesPool.length;
+
+  const guestName = (item.name && String(item.name).trim()) ? String(item.name).trim() : "Khách mời";
+  const wishMessage = String(item.message || item.wishes || "").trim();
+
+  // Tạo DOM bằng textContent để phòng chống XSS tuyệt đối
+  const card = document.createElement("div");
+  card.className = "floating-wish-card";
+
+  const textWrap = document.createElement("div");
+  textWrap.className = "floating-wish-text";
+
+  const authorEl = document.createElement("strong");
+  authorEl.className = "floating-wish-author";
+  authorEl.textContent = `${guestName}: `;
+
+  const messageEl = document.createElement("span");
+  messageEl.textContent = wishMessage;
+
+  textWrap.appendChild(authorEl);
+  textWrap.appendChild(messageEl);
+  card.appendChild(textWrap);
+  container.appendChild(card);
+
+  // Giữ tối đa 2 thẻ hiển thị cùng lúc
+  while (container.children.length > 2) {
+    container.removeChild(container.firstElementChild);
+  }
 }
