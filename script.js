@@ -3,17 +3,17 @@
    ========================================================================== */
 const WEDDING_CONFIG = {
   // 1. Tên Cô dâu & Chú rể
-  groomName: "Võ Quốc Khánh",
-  brideName: "Nguyễn Thị Trang",
+  groomName: "Nguyễn Trọng Tú",
+  brideName: "Trần Trương Quỳnh Như",
 
-  // 2. Thời gian tổ chức đám cưới (Mốc đầu tiên: Lễ Vu Quy tại Mộc Châu 10:00 sáng 07/11/2026)
-  weddingDate: "2026-11-07T10:00:00",
+  // 2. Thời gian tổ chức đám cưới (04:30 sáng 02/01/2027)
+  weddingDate: "2027-01-02T04:30:00",
 
   // 3. Thông tin tài khoản ngân hàng mừng cưới (01 tài khoản duy nhất)
   bankAccount: {
-    bankName: "VietinBank - CN HOANG MAI - PGD LINH DAM",
-    accountNumber: "102876452304",
-    accountName: "NGUYEN THI TRANG",
+    bankName: "ABBank",
+    accountNumber: "0386142434",
+    accountName: "TRAN TRUONG QUYNH NHU",
     qrImage: "qr-bank.jpg"
   },
 
@@ -22,7 +22,7 @@ const WEDDING_CONFIG = {
   musicUrl: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=wedding-piano-112186.mp3",
 
   // 5. API danh sách lời chúc từ khách mời (Google Sheets Apps Script)
-  wishesApiUrl: "https://script.google.com/macros/s/AKfycbwGxKHBTKtrr1kmOle3N--rPlbw3dbef3wt6uLP0ossGeKPVRDAXD6ddwc_z-7MUx4Z/exec"
+  wishesApiUrl: "https://script.google.com/macros/s/AKfycbw9_pZdRo5bWf8B7bmu1x4PdVdLEi6-UENmUapA-GQ_HwrB9KbYsj_RsvGX_tczMrGT/exec"
 };
 
 /* ==========================================================================
@@ -31,35 +31,35 @@ const WEDDING_CONFIG = {
    ========================================================================== */
 const GALLERY_IMAGES = [
   {
-    url: "images/anh-cuoi-1.jpg",
+    url: "images/anh-cuoi-1.JPG",
     caption: ""
   },
   {
-    url: "images/anh-cuoi-2.jpg",
+    url: "images/anh-cuoi-2.JPG",
     caption: ""
   },
   {
-    url: "images/anh-cuoi-3.jpg",
+    url: "images/anh-cuoi-3.JPG",
     caption: ""
   },
   {
-    url: "images/anh-cuoi-4.jpg",
+    url: "images/anh-cuoi-4.JPG",
     caption: ""
   },
   {
-    url: "images/anh-cuoi-5.jpg",
+    url: "images/anh-cuoi-5.JPG",
     caption: ""
   },
   {
-    url: "images/anh-cuoi-6.jpg",
+    url: "images/anh-cuoi-6.JPG",
     caption: ""
   },
   {
-    url: "images/anh-cuoi-7.jpg",
+    url: "images/anh-cuoi-7.JPG",
     caption: ""
   },
   {
-    url: "images/anh-cuoi-8.jpg",
+    url: "images/anh-cuoi-8.JPG",
     caption: ""
   }
 ];
@@ -475,7 +475,7 @@ function showCopySuccess(btnElement) {
 /* ==========================================================================
    7. XÁC NHẬN THAM DỰ (FORM RSVP) & SỔ LƯU BÚT LỜI CHÚC (API GOOGLE SHEETS)
    ========================================================================== */
-const STORAGE_KEY = "wedding_wishes_v3_mocchau_muine";
+const STORAGE_KEY = "wedding_wishes_quynhnhu_trongtu";
 
 // Bộ nhớ cache tạm thời danh sách lời chúc
 let currentWishesList = [];
@@ -538,7 +538,7 @@ async function fetchWishesFromAPI() {
   try {
     const apiUrl = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.wishesApiUrl)
       ? WEDDING_CONFIG.wishesApiUrl
-      : "https://script.google.com/macros/s/AKfycbwGxKHBTKtrr1kmOle3N--rPlbw3dbef3wt6uLP0ossGeKPVRDAXD6ddwc_z-7MUx4Z/exec";
+      : "https://script.google.com/macros/s/AKfycbw9_pZdRo5bWf8B7bmu1x4PdVdLEi6-UENmUapA-GQ_HwrB9KbYsj_RsvGX_tczMrGT/exec";
 
     const response = await fetch(apiUrl, {
       method: "GET",
@@ -708,7 +708,11 @@ function handleRSVPSubmit(event) {
     message: wishes
   };
 
-  fetch("https://script.google.com/macros/s/AKfycbw9p62pw-cHWpVgb9fzFoUQoYpHpM_0s3tzAd0OrLCtwqp4F5vO6Hx3tAZCgSTycg/exec", {
+  const apiUrl = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.wishesApiUrl)
+    ? WEDDING_CONFIG.wishesApiUrl
+    : "https://script.google.com/macros/s/AKfycbw9_pZdRo5bWf8B7bmu1x4PdVdLEi6-UENmUapA-GQ_HwrB9KbYsj_RsvGX_tczMrGT/exec";
+
+  fetch(apiUrl, {
     method: "POST",
     mode: "no-cors",
     headers: {
@@ -801,24 +805,24 @@ function showToast(title, message) {
    9. TÍNH NĂNG "THÊM VÀO LỊCH" (GOOGLE CALENDAR & .ICS)
    ========================================================================= */
 function addToCalendar(eventType) {
-  let title = "Đám Cưới Võ Quốc Khánh & Nguyễn Thị Trang";
+  let title = "Đám Cưới Nguyễn Trọng Tú & Trần Trương Quỳnh Như";
   let details = "";
   let location = "";
   let startDate = "";
   let endDate = "";
 
   if (eventType === "vuquy") {
-    title = "[Lễ Vu Quy & Lễ Cưới] Võ Quốc Khánh & Nguyễn Thị Trang";
-    details = "Lễ Cưới tại Nhà Thờ (19:30 05/11), Lễ Dạm Ngõ & Ăn Hỏi (06/11), Tiệc Cưới Mừng Nhà Gái (09:00 - 12:00 07/11/2026) tại Mộc Châu, Sơn La. Trân trọng kính mời quý khách!";
-    location = "Bản Long Phú, Phường Mộc Châu, Tỉnh Sơn La";
-    startDate = "20261107T020000Z"; // 09:00 GMT+7 = 02:00 UTC
-    endDate = "20261107T050000Z";   // 12:00 GMT+7 = 05:00 UTC
+    title = "[Lễ Vu Quy & Tiệc Nhà Gái] Nguyễn Trọng Tú & Trần Trương Quỳnh Như";
+    details = "Thánh Lễ Hôn Phối (04:30) & Tiệc Cưới Mừng Nhà Gái (10:30 ngày 02/01/2027) tại Nhà Văn Hóa Thôn Tầm Hưng, xã Hàm Thuận, tỉnh Lâm Đồng. Trân trọng kính mời quý khách!";
+    location = "Nhà Văn Hóa Thôn Tầm Hưng, xã Hàm Thuận, tỉnh Lâm Đồng";
+    startDate = "20270102T033000Z"; // 10:30 GMT+7 = 03:30 UTC
+    endDate = "20270102T070000Z";   // 14:00 GMT+7 = 07:00 UTC
   } else {
-    title = "[Lễ Thành Hôn & Lễ Gia Tiên] Võ Quốc Khánh & Nguyễn Thị Trang";
-    details = "Tiệc Cưới & Lễ Gia Tiên tại Nhà Hàng Hoàng Phát 2 (17:30 ngày 14/11/2026). Trân trọng kính mời quý khách!";
-    location = "Nhà Hàng Hoàng Phát 2 - 281B Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng";
-    startDate = "20261114T103000Z"; // 17:30 ngày 14/11 GMT+7 = 10:30 UTC
-    endDate = "20261114T140000Z";   // 21:00 ngày 14/11 GMT+7 = 14:00 UTC
+    title = "[Lễ Thành Hôn & Tiệc Nhà Trai] Nguyễn Trọng Tú & Trần Trương Quỳnh Như";
+    details = "Tiệc Cưới Mừng Nhà Trai (10:30 ngày 03/01/2027) tại Nhà Văn Hóa Thôn Tầm Hưng, xã Hàm Thuận, tỉnh Lâm Đồng. Trân trọng kính mời quý khách!";
+    location = "Nhà Văn Hóa Thôn Tầm Hưng, xã Hàm Thuận, tỉnh Lâm Đồng";
+    startDate = "20270103T033000Z"; // 10:30 GMT+7 = 03:30 UTC
+    endDate = "20270103T070000Z";   // 14:00 GMT+7 = 07:00 UTC
   }
 
   // Mở Google Calendar link trực tiếp
