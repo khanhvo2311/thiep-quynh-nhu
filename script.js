@@ -710,13 +710,13 @@ function handleRSVPSubmit(event) {
 
   const apiUrl = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.wishesApiUrl)
     ? WEDDING_CONFIG.wishesApiUrl
-    : "https://script.google.com/macros/s/AKfycbw9_pZdRo5bWf8B7bmu1x4PdVdLEi6-UENmUapA-GQ_HwrB9KbYsj_RsvGX_tczMrGT/exec";
+    : "https://script.google.com/macros/s/AKfycbwYMvV6RfM1_IGrqTtC6dNkYpoLehVZWdcmgu3YIqDlzgPYX9_lwV3AksxAZ6o7iC76/exec";
 
   fetch(apiUrl, {
     method: "POST",
     mode: "no-cors",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "text/plain;charset=utf-8"
     },
     body: JSON.stringify(payload)
   })
