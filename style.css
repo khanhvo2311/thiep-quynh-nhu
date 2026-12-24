@@ -801,18 +801,18 @@
 
 @media (max-width: 600px) {
   .family-card-container {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
+    padding-inline: 10px;
   }
 
   .family-col {
-    padding-left: 0.35rem;
-    padding-right: 0.35rem;
+    min-width: 0;
+    padding-inline: 6px;
   }
 
   .family-parent-name {
     white-space: nowrap;
-    font-size: clamp(8.5px, 2.55vw, 13px);
+    font-size: clamp(8.5px, 2.35vw, 13px);
+    letter-spacing: -0.2px;
     line-height: 1.55;
   }
 
