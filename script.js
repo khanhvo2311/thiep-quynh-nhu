@@ -859,14 +859,35 @@ function initMobileMenu() {
    ========================================================================= */
 function initWeddingCover() {
   const cover = document.getElementById("wedding-cover");
+  const waxBtn = document.getElementById("cover-wax-btn");
+  const guestNameEl = document.getElementById("cover-guest-name");
   if (!cover) return;
+
+  // Hiển thị tên khách mời từ URL (?guest=, ?name=, ?to=, ?khach=, ?n=) nếu có
+  if (guestNameEl) {
+    const params = new URLSearchParams(window.location.search);
+    const guestParam =
+      params.get("guest") ||
+      params.get("name") ||
+      params.get("to") ||
+      params.get("khach") ||
+      params.get("n");
+    if (guestParam && guestParam.trim()) {
+      guestNameEl.textContent = guestParam.trim();
+    }
+  }
 
   // Khoá cuộn trang khi bìa thiệp đang hiển thị
   document.body.style.overflow = "hidden";
 
+  let isOpened = false;
+
   /* ── Hàm mở thiệp ── */
   function openInvitation() {
-    // 1. Bắt đầu animation biến mất (fade-out + slide-up)
+    if (isOpened) return;
+    isOpened = true;
+
+    // 1. Bắt đầu animation mở thiệp mượt mà (dấu sáp phóng nhẹ + mờ dần, nền đỏ fade-out)
     cover.classList.add("is-closing");
 
     // 2. Phát nhạc nền ngay lập tức (bỏ qua autoplay restriction
@@ -887,30 +908,31 @@ function initWeddingCover() {
           if (text) text.textContent = "Đang phát nhạc";
         })
         .catch(() => {
-          // Trình duyệt vẫn từ chối – sẽ được xử lý bởi autoplay listener
           console.log("Autoplay bị từ chối – người dùng cần tương tác thêm.");
         });
     }
 
-    // 3. Sau khi animation kết thúc (850ms) → ẩn hoàn toàn + cho phép cuộn
+    // 3. Sau khi animation kết thúc (900ms) → ẩn hoàn toàn + mở khoá cuộn trang
     setTimeout(() => {
       cover.style.display = "none";
-      document.body.style.overflow = "";   // Mở khoá cuộn trang
-    }, 900); // thêm 50ms đệm an toàn
+      document.body.style.overflow = "";
+    }, 920);
   }
 
-  /* ── Bắt sự kiện Click / Touch ── */
-  cover.addEventListener("click", openInvitation, { once: true });
-  cover.addEventListener("touchend", (e) => {
+  const triggerEl = waxBtn || cover;
+
+  /* ── Bắt sự kiện Click / Touch vào dấu sáp ── */
+  triggerEl.addEventListener("click", openInvitation, { once: true });
+  triggerEl.addEventListener("touchend", (e) => {
     e.preventDefault(); // Chặn ghost click trên mobile
     openInvitation();
   }, { once: true, passive: false });
 
   /* ── Phím tắt: Enter hoặc Space ── */
-  cover.addEventListener("keydown", (e) => {
+  triggerEl.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       openInvitation();
     }
-  }, { once: true });
+  });
 }

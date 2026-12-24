@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- 2. Nạp font với tham số display=swap để nạp song song cực nhanh -->
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Meta Tag cơ bản -->
@@ -90,6 +90,7 @@
     /* Khi font chưa tải: ẩn các phần tử dùng font nghệ thuật để tránh nhấp nháy */
     .fonts-loading .font-calligraphy,
     .fonts-loading .cover-couple-name,
+    .fonts-loading .cover-guest-name,
     .fonts-loading .cover-wax-text,
     .fonts-loading .saint-name,
     .fonts-loading .family-role {
@@ -99,6 +100,7 @@
     /* Khi font đã tải: hiện lại mượt mà */
     .fonts-loaded .font-calligraphy,
     .fonts-loaded .cover-couple-name,
+    .fonts-loaded .cover-guest-name,
     .fonts-loaded .cover-wax-text,
     .fonts-loaded .saint-name,
     .fonts-loaded .family-role {
@@ -203,88 +205,58 @@
   class="bg-cream text-charcoal font-sans antialiased selection:bg-roseGold selection:text-white relative overflow-x-hidden">
 
   <!-- =========================================================================
-       🎊 MÀN HÌNH BÌA THIỆP CƯỚI (INVITATION COVER ENVELOPE)
+       🎊 MÀN HÌNH CHÀO / BÌA THƯ MỞ ĐẦU (INTRO SPLASH OVERLAY)
        ========================================================================= -->
-  <div id="wedding-cover" role="button" aria-label="Chạm để mở thiệp cưới" tabindex="0">
-    <!-- Hoa văn góc trang trí -->
-    <div class="cover-corner cover-corner-tl">
-      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 0 Q60 0 60 60 Q60 0 120 0" fill="none" stroke="rgba(197,130,110,0.35)" stroke-width="1" />
-        <circle cx="10" cy="10" r="3" fill="rgba(197,130,110,0.25)" />
-        <circle cx="30" cy="15" r="2" fill="rgba(197,130,110,0.2)" />
-        <circle cx="15" cy="30" r="2" fill="rgba(197,130,110,0.2)" />
-        <path d="M5 50 Q20 35 50 20 Q35 50 50 65 Q35 50 5 50Z" fill="rgba(197,130,110,0.12)" />
-        <path d="M50 5 Q65 20 50 35 Q60 15 80 10 Q65 20 80 35 Q65 20 50 5Z" fill="rgba(197,130,110,0.1)" />
-      </svg>
-    </div>
-    <div class="cover-corner cover-corner-tr">
-      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 0 Q60 0 60 60 Q60 0 120 0" fill="none" stroke="rgba(197,130,110,0.35)" stroke-width="1" />
-        <circle cx="110" cy="10" r="3" fill="rgba(197,130,110,0.25)" />
-        <circle cx="90" cy="15" r="2" fill="rgba(197,130,110,0.2)" />
-        <circle cx="105" cy="30" r="2" fill="rgba(197,130,110,0.2)" />
-        <path d="M115 50 Q100 35 70 20 Q85 50 70 65 Q85 50 115 50Z" fill="rgba(197,130,110,0.12)" />
-        <path d="M70 5 Q55 20 70 35 Q60 15 40 10 Q55 20 40 35 Q55 20 70 5Z" fill="rgba(197,130,110,0.1)" />
-      </svg>
-    </div>
-    <div class="cover-corner cover-corner-bl">
-      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="10" cy="110" r="3" fill="rgba(197,130,110,0.25)" />
-        <circle cx="30" cy="105" r="2" fill="rgba(197,130,110,0.2)" />
-        <circle cx="15" cy="90" r="2" fill="rgba(197,130,110,0.2)" />
-        <path d="M5 70 Q20 85 50 100 Q35 70 50 55 Q35 70 5 70Z" fill="rgba(197,130,110,0.12)" />
-      </svg>
-    </div>
-    <div class="cover-corner cover-corner-br">
-      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="110" cy="110" r="3" fill="rgba(197,130,110,0.25)" />
-        <circle cx="90" cy="105" r="2" fill="rgba(197,130,110,0.2)" />
-        <circle cx="105" cy="90" r="2" fill="rgba(197,130,110,0.2)" />
-        <path d="M115 70 Q100 85 70 100 Q85 70 70 55 Q85 70 115 70Z" fill="rgba(197,130,110,0.12)" />
-      </svg>
-    </div>
+  <div id="wedding-cover" role="dialog" aria-modal="true" aria-label="Thiệp mời đám cưới Trọng Tú và Quỳnh Như">
+    <!-- Lớp vân vải linen / giấy mịn -->
+    <div class="cover-linen-texture" aria-hidden="true"></div>
 
-    <!-- Nội dung trên bìa thiệp -->
+    <!-- Nội dung căn giữa màn hình -->
     <div class="cover-content">
-      <!-- Chữ Hỷ -->
-      <div class="cover-xi-char" aria-hidden="true">囍</div>
+      <!-- Dòng 1: A LOVE LETTER FROM -->
+      <p class="cover-subtitle-top">A LOVE LETTER FROM</p>
 
-      <!-- Dòng chữ Wedding Of -->
-      <p class="cover-wedding-of">✦ THE WEDDING OF ✦</p>
+      <!-- Dòng 2: Tên Cô dâu & Chú rể -->
+      <h1 class="cover-couple-name">Trọng Tú &amp; Quỳnh Như</h1>
 
-      <!-- Tên cặp đôi -->
-      <h1 class="cover-couple-name">
-        Nguyễn Trọng Tú<br>
-        <span class="cover-ampersand">&amp;</span><br>
-        Trần Trương Quỳnh Như
-      </h1>
+      <!-- Đường cong lượn sóng mảnh + Dấu sáp mở thiệp ở giữa -->
+      <div class="cover-divider-wrap">
+        <!-- Đường cong bên trái -->
+        <svg class="cover-wave-line cover-wave-left" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveGradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f5efe6" stop-opacity="0" />
+              <stop offset="35%" stop-color="#e8d5b5" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#f5efe6" stop-opacity="0.75" />
+            </linearGradient>
+          </defs>
+          <path d="M0,20 C80,6 150,34 240,18 C300,8 355,26 400,20" fill="none" stroke="url(#waveGradLeft)" stroke-width="1.2" />
+        </svg>
 
-      <!-- Ngày cưới -->
-      <p class="cover-date">02 · 01 · 2027 &nbsp;&amp;&nbsp; 03 · 01 · 2027</p>
+        <!-- Nút dấu sáp mở thiệp -->
+        <button type="button" id="cover-wax-btn" class="cover-wax-btn" aria-label="Chạm vào dấu sáp để mở thiệp cưới">
+          <span class="cover-wax-outer-ring" aria-hidden="true"></span>
+          <img src="images/wax-seal.png" alt="Mở thiệp cưới" class="cover-wax-img">
+        </button>
 
-      <!-- Bao thư (Envelope) -->
-      <div class="cover-envelope-wrap" id="cover-envelope">
-        <!-- Thân bao thư -->
-        <div class="cover-envelope">
-          <!-- Nắp bao thư trên -->
-          <div class="cover-envelope-flap"></div>
-          <!-- Thân bao thư dưới -->
-          <div class="cover-envelope-body">
-            <!-- Con dấu sáp -->
-            <div class="cover-wax-seal">
-              <div class="cover-wax-inner">
-                <span class="cover-wax-text">T&amp;N</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Văn bản nhấp nháy bên dưới bao thư -->
-        <p class="cover-tap-hint">
-          <i class="fa-regular fa-hand-pointer"></i>
-          Chạm để mở thiệp
-        </p>
+        <!-- Đường cong bên phải (đối xứng) -->
+        <svg class="cover-wave-line cover-wave-right" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveGradRight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f5efe6" stop-opacity="0.75" />
+              <stop offset="65%" stop-color="#e8d5b5" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#f5efe6" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0,20 C45,14 100,32 160,22 C250,6 320,34 400,20" fill="none" stroke="url(#waveGradRight)" stroke-width="1.2" />
+        </svg>
       </div>
+
+      <!-- Dòng 3: TRÂN TRỌNG KÍNH MỜI -->
+      <p class="cover-invite-label">TRÂN TRỌNG KÍNH MỜI</p>
+
+      <!-- Dòng 4: Tên khách mời (tự động lấy từ URL nếu có) -->
+      <p id="cover-guest-name" class="cover-guest-name">Quý khách</p>
     </div>
   </div>
 
