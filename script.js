@@ -22,7 +22,7 @@ const WEDDING_CONFIG = {
   musicUrl: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=wedding-piano-112186.mp3",
 
   // 5. API danh sách lời chúc từ khách mời (Google Sheets Apps Script)
-  wishesApiUrl: "https://script.google.com/macros/s/AKfycbwYMvV6RfM1_IGrqTtC6dNkYpoLehVZWdcmgu3YIqDlzgPYX9_lwV3AksxAZ6o7iC76/exec"
+  wishesApiUrl: "https://script.google.com/macros/s/AKfycbwZYjHgtCsc31e0ThU4o5_0ZLAE4ARlzNbDIZucx5h5y34Vo-fCD-31482Nb07u2aM/exec"
 };
 
 /* ==========================================================================
